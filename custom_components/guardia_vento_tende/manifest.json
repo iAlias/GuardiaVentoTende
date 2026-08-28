@@ -1,16 +1,12 @@
 {
   "domain": "guardia_vento_tende",
   "name": "Guardia Vento Tende",
-  "version": "1.1.2",
+  "codeowners": ["@iAlias"],
   "config_flow": true,
   "documentation": "https://github.com/iAlias/Guardia-Vento-Tende",
-  "issue_tracker": "https://github.com/iAlias/Guardia-Vento-Tende/issues",
-  "codeowners": [
-    "@iAlias"
-  ],
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/iAlias/Guardia-Vento-Tende/issues",
+  "loggers": ["custom_components.guardia_vento_tende"],
   "requirements": [],
-  "loggers": [
-    "custom_components.guardia_vento_tende"
-  ]
+  "version": "1.1.2"
 }
