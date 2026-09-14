@@ -38,7 +38,7 @@ spegne dopo **N letture consecutive** sotto (due e due, di serie). Sono i due pa
 ### Con HACS (consigliato)
 
 1. HACS → Integrazioni → menù in alto a destra → **Repository personalizzati**
-2. Incolla `https://github.com/iAlias/Guardia-Vento-Tende`, categoria **Integration**
+2. Incolla `https://github.com/iAlias/GuardiaVentoTende`, categoria **Integration**
 3. Installa e riavvia Home Assistant
 4. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Guardia Vento Tende**
 
