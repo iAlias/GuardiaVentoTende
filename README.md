@@ -1,93 +1,119 @@
 # Guardia Vento Tende
 
-**Ritira la tenda da sole prima che il vento te la strappi.**
+**Retract the awning before the wind tears it off.**
 
-Una tenda da sole aperta con raffiche forti è la cosa più costosa che il vento possa rompere in un
-terrazzo: il braccio si piega, il telo si strappa, e la riparazione costa più di tutto l'impianto
-domotico che avete intorno. Questa integrazione per Home Assistant guarda il vento sulle vostre
-coordinate e accende un'allerta prima che succeda, così un'automazione può chiudere la tenda da sola.
+[![Platform](https://img.shields.io/badge/platform-Home%20Assistant-41bdf5)](https://www.home-assistant.io/)
+[![HACS](https://img.shields.io/badge/HACS-Custom-41bdf5)](https://hacs.xyz/)
+[![Version](https://img.shields.io/badge/version-1.1.2-blue)](custom_components/guardia_vento_tende/manifest.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Nessuna chiave API, nessun account, nessun sensore da comprare: i dati arrivano da
-[Open-Meteo](https://open-meteo.com), che è gratuito e non chiede registrazione.
+🇮🇹 [Leggi in italiano](README.it.md)
+
+An awning left open in a strong gust is the most expensive thing the wind can
+break on a terrace: the arm bends, the fabric tears, and the repair costs
+more than the entire home-automation setup around it. This Home Assistant
+integration watches the wind at your coordinates and raises an alert before
+it happens, so an automation can retract the awning on its own.
+
+No API key, no account, no sensor to buy: the data comes from
+[Open-Meteo](https://open-meteo.com), which is free and requires no
+registration.
 
 ---
 
-## Cosa installa
+## Contents
 
-| Entità | Tipo | Cosa mostra |
+- [What it installs](#what-it-installs)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Retracting the awning automatically](#retracting-the-awning-automatically)
+- [Things to know before trusting it](#things-to-know-before-trusting-it)
+- [License](#license)
+
+---
+
+## What it installs
+
+| Entity | Type | What it shows |
 |---|---|---|
-| **Velocità vento** | `sensor` | vento medio a 10 metri, in km/h |
-| **Raffiche vento** | `sensor` | raffica massima corrente, in km/h |
-| **Allerta vento tende** | `binary_sensor` (`safety`) | `on` quando è ora di ritirare la tenda |
+| **Wind speed** | `sensor` | average wind speed at 10 m, in km/h |
+| **Wind gusts** | `sensor` | current maximum gust, in km/h |
+| **Awning wind alert** | `binary_sensor` (`safety`) | `on` when it's time to retract the awning |
 
-Il sensore di allerta porta con sé, come attributi, tutto quello che serve a una notifica sensata:
-`wind_speed_kmh`, `wind_gusts_kmh`, `threshold_kmh`, `last_update` e i contatori dell'isteresi.
+The alert sensor carries everything needed for a sensible notification as
+attributes: `wind_speed_kmh`, `wind_gusts_kmh`, `threshold_kmh`,
+`last_update`, and the hysteresis counters.
 
-### L'allerta non lampeggia
+### The alert doesn't flicker
 
-Il problema di qualunque soglia sul vento è che il vento la attraversa in continuazione: una raffica
-sopra il limite e l'allerta si accende, quella dopo è sotto e si spegne, e la tenda comincia a fare
-su e giù da sola. Qui l'allerta si accende solo dopo **N letture consecutive** sopra la soglia e si
-spegne dopo **N letture consecutive** sotto (due e due, di serie). Sono i due parametri
-`cycles_above_to_trigger` e `cycles_below_to_clear`.
-
----
-
-## Installazione
-
-### Con HACS (consigliato)
-
-1. HACS → Integrazioni → menù in alto a destra → **Repository personalizzati**
-2. Incolla `https://github.com/iAlias/GuardiaVentoTende`, categoria **Integration**
-3. Installa e riavvia Home Assistant
-4. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Guardia Vento Tende**
-
-### A mano
-
-Copia la cartella `custom_components/guardia_vento_tende` dentro la tua `config/custom_components/`,
-riavvia, e aggiungi l'integrazione dall'interfaccia.
+The problem with any threshold on wind speed is that the wind crosses it
+constantly: one gust above the limit turns the alert on, the next one below
+turns it off, and the awning starts going up and down by itself. Here the
+alert only turns on after **N consecutive readings** above the threshold, and
+only turns off after **N consecutive readings** below it (two and two, by
+default). These are the `cycles_above_to_trigger` and `cycles_below_to_clear`
+parameters.
 
 ---
 
-## Configurazione
+## Installation
 
-Tutto dall'interfaccia grafica, sia alla prima installazione sia dopo (**Configura** sulla scheda
-dell'integrazione).
+### Via HACS (recommended)
 
-| Opzione | Predefinito | A cosa serve |
+1. HACS → Integrations → top-right menu → **Custom repositories**
+2. Paste `https://github.com/iAlias/GuardiaVentoTende`, category **Integration**
+3. Install and restart Home Assistant
+4. **Settings → Devices & services → Add integration → Guardia Vento Tende**
+
+### Manual
+
+Copy the `custom_components/guardia_vento_tende` folder into your
+`config/custom_components/`, restart, and add the integration from the UI.
+
+---
+
+## Configuration
+
+Everything is done through the UI, both on first setup and afterwards
+(**Configure** on the integration's card).
+
+| Option | Default | What it does |
 |---|---|---|
-| `threshold_kmh` | `35` | La soglia di vento oltre la quale scatta l'allerta |
-| `scan_interval` | `300` | Ogni quanti secondi controllare il vento |
-| `use_home_coordinates` | attivo | Usa la posizione di casa configurata in Home Assistant |
-| `latitude` / `longitude` | — | Coordinate manuali, se non vuoi quelle di casa |
-| `cycles_above_to_trigger` | `2` | Letture consecutive sopra soglia prima di dare l'allerta |
-| `cycles_below_to_clear` | `2` | Letture consecutive sotto soglia prima di toglierla |
+| `threshold_kmh` | `35` | The wind threshold above which the alert triggers |
+| `scan_interval` | `300` | How often to check the wind, in seconds |
+| `use_home_coordinates` | on | Use the home location configured in Home Assistant |
+| `latitude` / `longitude` | — | Manual coordinates, if you don't want your home's |
+| `cycles_above_to_trigger` | `2` | Consecutive readings above the threshold before raising the alert |
+| `cycles_below_to_clear` | `2` | Consecutive readings below the threshold before clearing it |
 
-**Che soglia mettere?** I produttori di tende da sole indicano in genere una resistenza tra i 20 e i
-40 km/h a seconda della classe di vento della tenda: cerca la classe della tua (spesso è nel libretto
-o sull'etichetta del braccio) e stai sotto di qualche km/h. Se non la trovi, 35 km/h è un compromesso
-prudente, 25 se la tenda è grande o esposta.
+**What threshold should I use?** Awning manufacturers usually rate a wind
+resistance class between 20 and 40 km/h, depending on the awning's wind
+class: look it up (it's often in the manual or on the arm's label) and stay a
+few km/h below it. If you can't find it, 35 km/h is a reasonably cautious
+default; go down to 25 km/h if the awning is large or exposed.
 
-### Servizio
+### Service
 
-`guardia_vento_tende.aggiorna_dati` forza una lettura immediata, senza aspettare il prossimo giro.
+`guardia_vento_tende.aggiorna_dati` forces an immediate reading, without
+waiting for the next scheduled poll.
 
 ---
 
-## Chiudere la tenda da sola
+## Retracting the awning automatically
 
-Nel repository c'è già una **blueprint** pronta: notifica e chiude la tenda quando scatta l'allerta.
+The repository ships a ready-made **blueprint** that notifies you and closes
+the awning when the alert fires.
 
-1. Copia `blueprints/automation/guardia_vento_tende/guardia_vento.yaml` in
-   `config/blueprints/automation/`, oppure importala dall'interfaccia
-2. **Impostazioni → Automazioni → Crea automazione → Da blueprint → Guardia Vento**
-3. Scegli il sensore di allerta, la tenda (`cover`) da ritirare e il testo della notifica
+1. Copy `blueprints/automation/guardia_vento_tende/guardia_vento.yaml` into
+   `config/blueprints/automation/`, or import it from the UI
+2. **Settings → Automations → Create automation → From blueprint → Guardia Vento**
+3. Pick the alert sensor, the awning `cover` entity to retract, and the notification text
 
-Se preferisci scrivertela a mano:
+If you'd rather write it by hand:
 
 ```yaml
 automation:
-  - alias: "Ritira la tenda col vento"
+  - alias: "Retract the awning on wind"
     trigger:
       - platform: state
         entity_id: binary_sensor.allerta_vento_tende
@@ -98,29 +124,31 @@ automation:
           entity_id: cover.tenda_terrazzo
       - service: notify.mobile_app_telefono
         data:
-          title: "Allerta vento"
+          title: "Wind alert"
           message: >-
-            Vento a {{ state_attr('binary_sensor.allerta_vento_tende', 'wind_speed_kmh') }} km/h
-            (raffiche {{ state_attr('binary_sensor.allerta_vento_tende', 'wind_gusts_kmh') }}).
-            Tenda ritirata.
+            Wind at {{ state_attr('binary_sensor.allerta_vento_tende', 'wind_speed_kmh') }} km/h
+            (gusts {{ state_attr('binary_sensor.allerta_vento_tende', 'wind_gusts_kmh') }}).
+            Awning retracted.
 ```
 
 ---
 
-## Cose da sapere prima di fidarsi
+## Things to know before trusting it
 
-- **Questo non è un anemometro.** I dati sono una previsione modellata sulla vostra zona, non una
-  misura sul vostro terrazzo: possono sbagliare di parecchio in montagna, fra i palazzi o vicino al
-  mare. Se la tenda è grande o costosa, un sensore di vento cablato resta la protezione vera; questa
-  integrazione è il secondo livello, quello che costa zero.
-- **L'allerta guarda il vento medio, non la raffica.** La raffica è comunque disponibile come
-  attributo, quindi se vuoi essere più prudente puoi scrivere un'automazione che scatta anche su
-  `wind_gusts_kmh`.
-- **Serve la rete.** Se Home Assistant non raggiunge Internet, il dato resta l'ultimo letto: tienine
-  conto se costruisci automazioni che aprono la tenda, non solo che la chiudono.
+- **This is not an anemometer.** The data is a forecast modeled for your
+  area, not a measurement on your own terrace: it can be significantly wrong
+  in mountainous terrain, between buildings, or near the sea. If the awning
+  is large or expensive, a wired wind sensor remains the real protection;
+  this integration is the second layer — the one that costs nothing.
+- **The alert watches average wind, not gusts.** The gust value is still
+  available as an attribute, so if you want to be more cautious you can
+  write an automation that also triggers on `wind_gusts_kmh`.
+- **It needs network access.** If Home Assistant can't reach the internet,
+  the value stays at the last reading — keep that in mind if you build
+  automations that open the awning, not just ones that close it.
 
 ---
 
-## Licenza
+## License
 
-[MIT](LICENSE). Dati meteo di [Open-Meteo](https://open-meteo.com), licenza CC BY 4.0.
+[MIT](LICENSE). Weather data from [Open-Meteo](https://open-meteo.com), licensed under CC BY 4.0.
