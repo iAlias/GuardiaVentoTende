@@ -7,6 +7,8 @@
 [![Version](https://img.shields.io/badge/version-1.1.3-blue)](custom_components/guardia_vento_tende/manifest.json)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+[![Buy me a coffee](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
+
 🇮🇹 [Leggi in italiano](README.it.md)
 
 An awning left open in a strong gust is the most expensive thing the wind can

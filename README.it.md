@@ -7,6 +7,8 @@
 [![Versione](https://img.shields.io/badge/versione-1.1.3-blue)](custom_components/guardia_vento_tende/manifest.json)
 [![Licenza](https://img.shields.io/badge/licenza-MIT-green)](LICENSE)
 
+[![Offrimi un caffè](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
+
 🇬🇧 [Read in English](README.md)
 
 Una tenda da sole aperta con raffiche forti è la cosa più costosa che il vento possa rompere in un
