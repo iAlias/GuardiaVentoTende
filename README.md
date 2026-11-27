@@ -4,7 +4,7 @@
 
 [![Platform](https://img.shields.io/badge/platform-Home%20Assistant-41bdf5)](https://www.home-assistant.io/)
 [![HACS](https://img.shields.io/badge/HACS-Custom-41bdf5)](https://hacs.xyz/)
-[![Version](https://img.shields.io/badge/version-1.1.2-blue)](custom_components/guardia_vento_tende/manifest.json)
+[![Version](https://img.shields.io/badge/version-1.1.3-blue)](custom_components/guardia_vento_tende/manifest.json)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 🇮🇹 [Leggi in italiano](README.it.md)

@@ -8,5 +8,5 @@
   "issue_tracker": "https://github.com/iAlias/GuardiaVentoTende/issues",
   "loggers": ["custom_components.guardia_vento_tende"],
   "requirements": [],
-  "version": "1.1.2"
+  "version": "1.1.3"
 }
