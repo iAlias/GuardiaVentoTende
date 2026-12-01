@@ -3,7 +3,7 @@
 **Retract the awning before the wind tears it off.**
 
 [![Platform](https://img.shields.io/badge/platform-Home%20Assistant-41bdf5)](https://www.home-assistant.io/)
-[![HACS](https://img.shields.io/badge/HACS-Custom-41bdf5)](https://hacs.xyz/)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/badge/version-1.1.3-blue)](custom_components/guardia_vento_tende/manifest.json)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -60,12 +60,15 @@ parameters.
 
 ## Installation
 
-### Via HACS (recommended)
+### From the Home Assistant Marketplace (recommended)
 
-1. HACS → Integrations → top-right menu → **Custom repositories**
-2. Paste `https://github.com/iAlias/GuardiaVentoTende`, category **Integration**
-3. Install and restart Home Assistant
-4. **Settings → Devices & services → Add integration → Guardia Vento Tende**
+1. Open **Settings → Marketplace**.
+2. Select **Add from link** in the upper-right corner.
+3. Paste `https://github.com/iAlias/GuardiaVentoTende` and select **Add** (type **Integration**, if asked).
+4. Open **Guardia Vento Tende**, select **Install** and restart if asked.
+5. **Settings → Devices & services → Add integration → Guardia Vento Tende**
+
+On Home Assistant 2026.10 or older, use HACS instead: **Custom repositories**, category **Integration**.
 
 ### Manual
 

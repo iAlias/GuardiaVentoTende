@@ -3,7 +3,7 @@
 **Ritira la tenda da sole prima che il vento te la strappi.**
 
 [![Piattaforma](https://img.shields.io/badge/piattaforma-Home%20Assistant-41bdf5)](https://www.home-assistant.io/)
-[![HACS](https://img.shields.io/badge/HACS-Custom-41bdf5)](https://hacs.xyz/)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://www.home-assistant.io/)
 [![Versione](https://img.shields.io/badge/versione-1.1.3-blue)](custom_components/guardia_vento_tende/manifest.json)
 [![Licenza](https://img.shields.io/badge/licenza-MIT-green)](LICENSE)
 
@@ -55,12 +55,15 @@ spegne dopo **N letture consecutive** sotto (due e due, di serie). Sono i due pa
 
 ## Installazione
 
-### Con HACS (consigliato)
+### Dal Marketplace di Home Assistant (consigliato)
 
-1. HACS → Integrazioni → menù in alto a destra → **Repository personalizzati**
-2. Incolla `https://github.com/iAlias/GuardiaVentoTende`, categoria **Integration**
-3. Installa e riavvia Home Assistant
-4. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Guardia Vento Tende**
+1. Apri **Impostazioni → Marketplace**.
+2. Scegli **Add from link** in alto a destra.
+3. Incolla `https://github.com/iAlias/GuardiaVentoTende` e premi **Add** (tipo **Integration**, se richiesto).
+4. Apri **Guardia Vento Tende**, premi **Installa** e riavvia se richiesto.
+5. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Guardia Vento Tende**
+
+Con Home Assistant 2026.10 o precedenti si usa HACS: **Repository personalizzati**, categoria **Integration**.
 
 ### A mano
 
